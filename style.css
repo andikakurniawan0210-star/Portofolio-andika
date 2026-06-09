@@ -1,0 +1,180 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background-color: #030308;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #d1c4e9;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 🌌 BACKGROUND UTAMA PORTOFOLIO */
+.portfolio-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 50% 15%, #110722 0%, #030308 75%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+body.ready .portfolio-bg { opacity: 1; }
+
+/* 🌠 CANVAS BINTANG LATAR PORTOFOLIO */
+#bgCanvas {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1; pointer-events: none;
+    opacity: 0; transition: opacity 2.5s ease;
+}
+body.ready #bgCanvas { opacity: 1; }
+
+/* 🛸 1. HALAMAN PERTAMA (SPLASH SCREEN) */
+#splashScreen {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: #010103; z-index: 999;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 1.4s cubic-bezier(0.4, 0, 0.2, 1), transform 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#spaceCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+
+.splash-content { position: relative; z-index: 2; text-align: center; padding: 20px; max-width: 90%; transition: all 1.6s cubic-bezier(0.25, 1, 0.5, 1); }
+.splash-content.sucked { transform: scale(0.1) rotate(360deg); opacity: 0; }
+
+.splash-title { color: #fff; font-size: 24px; font-weight: 700; letter-spacing: 3px; margin-bottom: 8px; text-transform: uppercase; text-shadow: 0 0 15px rgba(255, 193, 7, 0.6); min-height: 35px; }
+/* Bingkai Sci-Fi untuk Judul */
+.title-frame {
+    position: relative;
+    padding: 30px 40px;
+    margin: 20px auto;
+    border: 2px solid #ffb300;
+    border-radius: 10px;
+    background: rgba(18, 13, 33, 0.8);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(255, 179, 0, 0.3);
+    display: inline-block;
+}
+
+/* Sudut-sudut bingkai */
+.title-frame::before, .title-frame::after,
+.frame-corner-br, .frame-corner-bl {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 3px solid #ffb300;
+}
+.title-frame::before { top: -5px; left: -5px; border-right: none; border-bottom: none; }
+.title-frame::after { top: -5px; right: -5px; border-left: none; border-bottom: none; }
+.frame-corner-br { bottom: -5px; right: -5px; border-top: none; border-left: none; }
+.frame-corner-bl { bottom: -5px; left: -5px; border-top: none; border-right: none; }
+
+.splash-title::after { content: '|'; animation: blink 0.7s infinite; color: #ffb300; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.splash-subtitle { color: #90a4ae; font-size: 11px; letter-spacing: 4px; margin-bottom: 40px; text-transform: uppercase; }
+
+.launch-btn { background: rgba(255, 179, 0, 0.1); color: #fff; border: 2px solid #ffb300; padding: 14px 32px; font-size: 12px; font-weight: bold; letter-spacing: 3px; border-radius: 30px; cursor: pointer; text-transform: uppercase; box-shadow: 0 0 15px rgba(255, 179, 0, 0.3); transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s; opacity: 0; transform: translateY(10px); position: relative; z-index: 10; }
+.launch-btn.show { opacity: 1; transform: translateY(0); }
+.launch-btn:active { transform: scale(0.95); background: #ffb300; box-shadow: 0 0 25px #ffb300; }
+#splashScreen.fade-out { opacity: 0; transform: scale(1.05); pointer-events: none; }
+
+/* 🏢 2. MENU UTAMA PORTOFOLIO UTAMA */
+.portfolio-content { opacity: 0; transform: translateY(20px); transition: opacity 1.5s cubic-bezier(0.215, 0.610, 0.355, 1), transform 1.5s cubic-bezier(0.215, 0.610, 0.355, 1); width: 100%; display: flex; flex-direction: column; align-items: center; }
+body.ready .portfolio-content { opacity: 1; transform: translateY(0); }
+
+header { width: 100%; max-width: 480px; background: rgba(20, 15, 35, 0.6); border: 1px solid rgba(138, 43, 226, 0.3); border-radius: 20px; padding: 30px 20px; text-align: center; margin-bottom: 20px; box-shadow: 0 8px 32px 0 rgba(138, 43, 226, 0.1); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.avatar-wrapper { position: relative; width: 90px; height: 90px; margin: 0 auto 15px auto; }
+.avatar { width: 100%; height: 100%; background: #0f0a22; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; overflow: hidden; }
+.orbit-ring { position: absolute; top: -5px; left: -5px; right: -5px; bottom: -5px; border: 2px dashed #e040fb; border-radius: 50%; animation: spin 12s linear infinite; opacity: 0.7; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+header h1 { font-size: 22px; color: #fff; letter-spacing: 1px; margin-bottom: 5px; font-weight: 700; }
+header p { font-size: 13px; color: #b0bec5; }
+.badge { display: inline-block; background: linear-gradient(45deg, #8a2be2, #e040fb); padding: 5px 14px; border-radius: 20px; font-size: 10px; font-weight: bold; margin-top: 12px; color: #fff; letter-spacing: 1px; box-shadow: 0 0 10px rgba(224, 64, 251, 0.4); }
+
+.bio-card { width: 100%; max-width: 480px; background: rgba(18, 13, 33, 0.7); border: 1px solid rgba(138, 43, 226, 0.15); border-radius: 16px; padding: 20px; margin-bottom: 25px; backdrop-filter: blur(8px); }
+.bio-text { font-size: 13px; color: #b0bec5; line-height: 1.6; text-align: justify; margin-bottom: 15px; }
+.skills-container { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.skill-tag { background: rgba(138, 43, 226, 0.12); border: 1px solid rgba(224, 64, 251, 0.25); color: #e040fb; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 600; font-family: monospace; }
+
+.section-title { width: 100%; max-width: 480px; font-size: 12px; color: #fff; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 2px; border-left: 3px solid #e040fb; padding-left: 10px; font-weight: bold; }
+.inventory-grid { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+
+.project-card { background: rgba(15, 10, 30, 0.7); border: 1px solid rgba(138, 43, 226, 0.15); border-radius: 16px; padding: 20px; display: flex; align-items: center; color: #fff; backdrop-filter: blur(8px); cursor: pointer; transition: all 0.2s ease; }
+.project-card:active { transform: scale(0.98); border-color: #e040fb; background: rgba(30, 20, 55, 0.8); box-shadow: 0 0 15px rgba(224, 64, 251, 0.2); }
+.project-img { width: 50px; height: 50px; margin-right: 18px; object-fit: cover; }
+.project-info { flex-grow: 1; }
+.project-info h3 { font-size: 16px; color: #fff; margin-bottom: 4px; font-weight: 600; }
+.project-info p { font-size: 12px; color: #9fa8da; line-height: 1.5; }
+.arrow-indicator { color: #e040fb; font-size: 14px; margin-left: 10px; opacity: 0.5; }
+
+/* 🖼️ POP-UP MODAL MULTI-MEDIA BERGULIR */
+.modal {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(3, 2, 7, 0.98); z-index: 1000;
+    display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+}
+.modal.active { transform: translateY(0); }
+.modal-header { background: #0f0a22; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(138, 43, 226, 0.3); z-index: 10; }
+.modal-title { color: #fff; font-size: 14px; font-weight: bold; letter-spacing: 0.5px; }
+.btn-close { background: linear-gradient(45deg, #ff1744, #d50000); border: none; color: white; padding: 8px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; box-shadow: 0 0 10px rgba(255, 23, 68, 0.4); }
+
+.modal-body { 
+    flex-grow: 1; width: 100%; 
+    display: flex; flex-direction: column; align-items: center; background: #000; 
+    padding: 20px; overflow-y: auto;
+}
+
+.media-gallery {
+    display: flex; flex-direction: column; gap: 15px; width: 100%; max-width: 500px;
+    margin-bottom: 20px;
+}
+
+.modal-preview-media {
+    width: 100%; height: auto; object-fit: contain;
+    border-radius: 12px; border: 1px solid rgba(138, 43, 226, 0.3);
+    background: #05050a;
+}
+
+.modal-description {
+    color: #b0bec5; font-size: 13px; line-height: 1.6; text-align: center; width: 100%; max-width: 500px;
+    background: rgba(255, 255, 255, 0.04); padding: 15px; border-radius: 12px;
+    border: 1px solid rgba(138, 43, 226, 0.15); margin-bottom: 30px;
+}
+
+footer { font-size: 11px; color: #5c4e8c; margin-top: auto; letter-spacing: 1px; padding-bottom: 20px; }
+
+/* 💬 TOMBOL WHATSAPP FLOATING */
+.whatsapp-float {
+    position: fixed; bottom: 28px; right: 22px; z-index: 998;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px;
+}
+
+.whatsapp-tooltip {
+    background: rgba(18, 13, 33, 0.95); border: 1px solid rgba(37, 211, 102, 0.4);
+    color: #fff; font-size: 12px; font-weight: 600; padding: 8px 14px;
+    border-radius: 20px; white-space: nowrap; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.15);
+    opacity: 0; transform: translateX(10px); transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip,
+.whatsapp-float.show-tooltip .whatsapp-tooltip { opacity: 1; transform: translateX(0); }
+
+.whatsapp-btn {
+    width: 58px; height: 58px; background: linear-gradient(135deg, #25d366, #128c7e);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease; animation: wa-pulse 2.5s infinite;
+}
+
+.whatsapp-btn:active { transform: scale(0.93); box-shadow: 0 2px 10px rgba(37, 211, 102, 0.3); }
+.whatsapp-btn svg { width: 30px; height: 30px; fill: #fff; }
+
+@keyframes wa-pulse {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45); }
+    50% { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.75), 0 0 0 8px rgba(37, 211, 102, 0.1); }
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Utama - Quantum Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="ready">
+
+    <div class="portfolio-bg"></div>
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="portfolio-content">
+        <header>
+            <div class="avatar-wrapper">
+                <div class="orbit-ring"></div>
+                <div class="avatar">
+                    <img src="https://i.ibb.co.com/ymGGhYdh/1781001143341.png" alt="Foto Profil" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+            <h1>Andika_antigravitasi</h1>
+            <p>@andika.kurniawan02</p>
+            <div class="badge">🛸 SPACE STATION READY</div>
+        </header>
+
+        <div class="bio-card">
+            <p class="bio-text">
+                Kreator web otodidak dan penjelajah logika pemrograman. Membangun antarmuka web responsif dan simulasi interaktif langsung dari perangkat mobile, membuktikan bahwa kreativitas tidak dibatasi oleh alat yang digunakan.
+            </p>
+            <div class="skills-container">
+                <span class="skill-tag">🚀 HTML5</span>
+                <span class="skill-tag">🌌 CSS3</span>
+                <span class="skill-tag">☄️ JavaScript</span>
+                <span class="skill-tag">🛸 GitHub_Pages</span>
+                <span class="skill-tag">📱 Mobile_Coding</span>
+            </div>
+        </div>
+
+        <div class="section-title">📂 My Projects</div>
+
+        <div class="inventory-grid">
+            
+            <div class="project-card" onclick='openProject("Space Link-in-Bio", ["https://i.ibb.co.com/rKvSB5LF/Screenshot-20260607-192347.jpg"], "Website pendaratan pribadi bertema galaksi terintegrasi untuk merangkum seluruh media sosial dalam satu stasiun pendaratan yang estetik.")'>
+                <img class="project-img" src="https://img.icons8.com/neon/96/rocket.png" alt="Roket">
+                <div class="project-info">
+                    <h3>Space Link-in-Bio</h3>
+                    <p>Website pendaratan pribadi bertema galaksi.</p>
+                </div>
+                <div class="arrow-indicator">✦</div>
+            </div>
+
+            <div class="project-card" onclick='openProject("Toko Top-Up Game", ["https://i.ibb.co.com/kVgg7tdb/Screenshot-20260607-204106.png", "https://i.ibb.co.com/8gS83TDP/Screenshot-20260607-204146.png"], "Platform e-commerce responsif penyedia layanan top-up mata uang game favorit, didesain ringan agar lancar diakses via perangkat mobile.")'>
+                <img class="project-img" src="https://img.icons8.com/neon/96/banknotes.png" alt="Uang/Koin">
+                <div class="project-info">
+                    <h3>Toko Top-Up Game</h3>
+                    <p>Platform e-commerce penyedia layanan top-up.</p>
+                </div>
+                <div class="arrow-indicator">✦</div>
+            </div>
+
+            <div class="project-card" onclick='openProject("Simulasi Orbit Tata Surya", ["https://i.ibb.co.com/Kpy7kLVh/Screenshot-20260607-204721.png", "https://i.ibb.co.com/NgBJj7XZ/Screenshot-20260607-204711.png"], "Web simulasi astronomi menggunakan matematika orbit terukur menggunakan matahari sebagai pusat gravitasinya.")'>
+                <img class="project-img" src="https://img.icons8.com/neon/96/sun.png" alt="Matahari">
+                <div class="project-info">
+                    <h3>Simulasi Orbit Tata Surya</h3>
+                    <p>Aplikasi simulasi astronomi dengan matematika orbit.</p>
+                </div>
+                <div class="arrow-indicator">✦</div>
+            </div>
+
+            <div class="project-card" onclick='openProject("Dinamis Cuaca App", ["https://i.ibb.co.com/RTHY6Zz6/Screenshot-20260609-190153.png"], "Sistem pelacak cuaca global real-time dengan integrasi API untuk memantau kondisi atmosfer secara berkala dan dinamis.")'>
+                <img class="project-img" src="https://img.icons8.com/neon/96/storm.png" alt="Cuaca">
+                <div class="project-info">
+                    <h3>Dinamis Cuaca App</h3>
+                    <p>Sistem pelacak cuaca global real-time dengan integrasi API.</p>
+                </div>
+                <div class="arrow-indicator">✦</div>
+            </div>
+
+        </div>
+
+        <footer>Orbiting around 🚀 by andika</footer>
+    </div>
+
+    <div class="modal" id="projectModal">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Visual Log Data</div>
+            <button class="btn-close" onclick="closeProject()">CLOSE [X]</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+
+    <div class="whatsapp-float" id="waFloat">
+        <div class="whatsapp-tooltip">💬 Chat via WhatsApp</div>
+        <a class="whatsapp-btn" 
+           href="https://wa.me/NOMOR_WA?text=Halo%20Andika%2C%20saya%20tertarik%20dengan%20portofolio%20kamu!" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           aria-label="Chat WhatsApp">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+                <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.737 5.469 2.027 7.774L0 32l8.454-2.007A15.93 15.93 0 0 0 16 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 0 1-6.784-1.856l-.486-.29-5.02 1.192 1.214-4.893-.317-.502A13.267 13.267 0 0 1 2.667 16C2.667 8.637 8.637 2.667 16 2.667S29.333 8.637 29.333 16 23.363 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.719-1.295-.365-.133-.631-.199-.897.199-.266.398-1.029 1.295-1.262 1.561-.232.266-.465.299-.863.1-.398-.199-1.682-.62-3.203-1.977-1.184-1.056-1.983-2.36-2.215-2.758-.232-.398-.025-.613.174-.811.179-.178.398-.465.597-.698.199-.232.266-.398.398-.664.133-.266.067-.498-.033-.697-.1-.199-.897-2.162-1.229-2.96-.324-.778-.653-.672-.897-.684l-.764-.013c-.266 0-.697.1-1.062.498-.365.398-1.395 1.362-1.395 3.322s1.428 3.854 1.627 4.12c.199.266 2.811 4.293 6.812 6.022.952.411 1.695.656 2.274.84.955.304 1.825.261 2.512.158.767-.114 2.354-.962 2.686-1.892.332-.93.332-1.727.232-1.893-.099-.165-.365-.265-.763-.464z"/>
+            </svg>
+        </a>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
